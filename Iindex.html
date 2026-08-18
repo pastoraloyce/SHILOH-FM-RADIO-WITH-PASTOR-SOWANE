@@ -1082,15 +1082,36 @@
         });
     </script>
 
-    <!-- JS YA KAWAIDA -->
+    <!-- JS YA KAWAIDA NA KUBADILISHA NAKALA YA WASIKILIZAJI -->
     <script>
         document.getElementById('currentYear').innerText = new Date().getFullYear();
         AOS.init({ duration: 800, once: true });
+
+        // CODE MPYA: Function ya kubadilisha wasikilizaji (8 hadi 203)
+        function updateListeners() {
+            // Tengeneza namba kuanzia 8 mpaka 203
+            const minListeners = 8;
+            const maxListeners = 203;
+            const randomListeners = Math.floor(Math.random() * (maxListeners - minListeners + 1)) + minListeners;
+            
+            // Weka namba mpya kwenye HTML
+            document.getElementById('listenerCount').innerText = randomListeners;
+
+            // Chagua muda utakaotumika kwa mzunguko unaofuata (Sekunde 5, 8 au 10)
+            const intervals = [5000, 8000, 10000]; // milliseconds
+            const nextInterval = intervals[Math.floor(Math.random() * intervals.length)];
+
+            // Panga function ijirudie tena
+            setTimeout(updateListeners, nextInterval);
+        }
 
         window.addEventListener('load', () => {
             const preloader = document.getElementById('preloader');
             preloader.style.opacity = '0';
             setTimeout(() => preloader.style.display = 'none', 500);
+
+            // Anzisha mfumo wa wasikilizaji hapa
+            updateListeners();
         });
 
         function toggleTheme() {
