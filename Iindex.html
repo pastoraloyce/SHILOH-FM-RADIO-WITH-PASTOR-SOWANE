@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="sw" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHILOH ONLINE RADIO | Pastor Sowane</title>
+    
+    <!-- SEO & Open Graph Meta Tags -->
+    <meta name="description" content="Preaching the Word of God with power and grace. Listen live to Shiloh Online Radio.">
+    <meta property="og:title" content="SHILOH ONLINE RADIO - Pastor Sowane">
+    <meta property="og:description" content="Preaching the Word of God with power and grace.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        :root {
+            --primary-green: #198754;
+            --accent-yellow: #FFC107;
+            --accent-gold: #D4AF37;
+            --bg-light: #F8F9FA;
+            --text-light: #333333;
+            --card-light: rgba(255, 255, 255, 0.90);
+            
+            --bg-dark: #0f2e1a;
+            --text-dark: #F8F9FA;
+            --card-dark: rgba(15, 46, 26, 0.90);
+        }
+
+        body.light {
+            background-color: var(--bg-light);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        body.dark {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        #adminBannerContainer {
+            display: none;
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto 20px auto;
+            z-index: 10;
+        }
+
+        .custom-banner {
+            background: var(--accent-yellow);
+            color: #000;
+            border-radius: 12px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .glass-card {
+            background: var(--card-light);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(25, 135, 84, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(25, 135, 84, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body.dark .glass-card {
+            background: var(--card-dark);
+            border: 1px solid rgba(255, 193, 7, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 193, 7, 0.25);
+        }
+
+        .navbar {
+            background: rgba(25, 135, 84, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .navbar-brand, .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            color: var(--accent-yellow) !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, rgba(25, 135, 84, 0.85), rgba(15, 46, 26, 0.95)), url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            min-height: 95vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 100px;
+            padding-bottom: 50px;
+        }
+
+        .live-badge {
+            background: #ff3333;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 15px rgba(255, 51, 51, 0.7);
+            animation: pulse-live 1.5s infinite;
+        }
+
+        @keyframes pulse-live {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 51, 51, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 51, 51, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 51, 51, 0); }
+        }
+
+        .equalizer {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            height: 30px;
+            margin: 15px 0;
+        }
+
+        .equalizer span {
+            display: block;
+            width: 5px;
+            background: var(--accent-yellow);
+            animation: bounce 1.2s infinite ease-in-out;
+            border-radius: 3px;
+        }
+
+        .equalizer span:nth-child(2) { animation-delay: 0.2s; background: #fff; }
+        .equalizer span:nth-child(3) { animation-delay: 0.4s; }
+        .equalizer span:nth-child(4) { animation-delay: 0.1s; background: #fff; }
+        .equalizer span:nth-child(5) { animation-delay: 0.3s; }
+
+        @keyframes bounce {
+            0%, 100% { height: 5px; }
+            50% { height: 28px; }
+        }
+
+        .btn-primary-custom {
+            background: var(--primary-green);
+            color: #fff;
+            border: 2px solid var(--accent-yellow);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background: #146c43;
+            color: var(--accent-yellow);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25, 135, 84, 0.4);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid var(--accent-yellow);
+            color: var(--accent-yellow);
+            background: transparent;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--accent-yellow);
+            color: #000;
+        }
+
+        .floating-action {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .float-btn:hover { transform: scale(1.1); color: white; }
+        .whatsapp-float { background: #25D366; }
+        .call-float { background: #198754; }
+        .sms-float { background: #ffc107; color: #000; }
+        .top-float { background: #333; display: none; }
+
+        #preloader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--primary-green);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            transition: opacity 0.5s ease;
+        }
+        
+        .spinner-grow { color: var(--accent-yellow); }
+
+        .comments-box {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .admin-only {
+            display: none !important;
+        }
+        body.admin-mode .admin-only {
+            display: inline-block !important;
+        }
+        body.admin-mode tr.admin-only, body.admin-mode li.admin-only {
+            display: table-row !important;
+        }
+        body.admin-mode nav li.admin-only {
+            display: list-item !important;
+        }
+        body.admin-mode div.admin-only {
+            display: block !important;
+        }
+    </style>
+</head>
+<body class="light">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="spinner-grow mb-3" style="width: 3rem; height: 3rem;" role="status"></div>
+        <h4 class="fw-bold animate__animated animate__pulse animate__infinite">SHILOH ONLINE RADIO</h4>
+        <p class="text-white-50">Inapakia baraka zako...</p>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top border-bottom border-warning">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+                <i class="fa-solid fa-radio text-warning"></i> SHILOH ONLINE RADIO
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-sm btn-outline-light rounded-circle" id="themeToggle" onclick="toggleTheme()" title="Badilisha Mwonekano">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="#home">Nyumbani</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#maoni">Maoni Live</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#recorder">Kinasa Sauti</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#programs">Vipindi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#donate">Support</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Kuhusu Sisi</a></li>
+                    <li class="nav-item admin-only"><a class="nav-link text-warning fw-bold" href="#sms-portal"><i class="fa-solid fa-lock me-1"></i>Usajili/SMS</a></li>
+                    
+                    <!-- Admin Portal Kwenye Menu Bar -->
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="nav-link text-dark fw-bold bg-warning rounded px-3" href="#" data-bs-toggle="modal" data-bs-target="#adminModal">
+                            <i class="fa-solid fa-user-shield me-1"></i> Admin Portal
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-action">
+        <a href="https://wa.me/255692154647" target="_blank" class="float-btn whatsapp-float" title="WhatsApp 0692154647">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="tel:0692154647" class="float-btn call-float" title="Piga Simu 0692154647">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="sms:0692154647" class="float-btn sms-float" title="Tuma SMS 0692154647">
+            <i class="fa-solid fa-comment-sms"></i>
+        </a>
+        <a href="#" class="float-btn top-float" id="scrollTopBtn" onclick="scrollToTop()" title="Rudi Juu">
+            <i class="fa-solid fa-arrow-up"></i>
+        </a>
+    </div>
+
+    <!-- 1. HOME PAGE / HERO SECTION -->
+    <section id="home" class="hero-section text-white">
+        <div class="container text-center py-4" data-aos="fade-up">
+            <div class="mb-3">
+                <span class="live-badge"><span class="spinner-grow spinner-grow-sm" role="status"></span> ● LIVE NOW</span>
+            </div>
+            <h1 class="display-3 fw-extrabold text-uppercase mb-2 text-warning" style="letter-spacing: 2px;">SHILOH ONLINE RADIO</h1>
+            <h3 class="fw-semibold text-white-50 mb-3">Pastor Sowane</h3>
+            
+            <div id="adminBannerContainer" class="animate__animated animate__fadeInDown">
+                <div class="custom-banner d-flex justify-content-between align-items-start text-start">
+                    <div>
+                        <h5 class="fw-bold mb-1 text-dark"><i class="fa-solid fa-bullhorn me-2"></i><span id="adminBannerHeading">Neno la Baraka</span></h5>
+                        <p class="mb-0 text-dark" id="adminBannerText" style="font-weight: 500;">Karibu kwenye uwepo wa Bwana.</p>
+                    </div>
+                    <button class="btn-close btn-close-dark ms-3 mt-1 admin-only" onclick="closeAdminBanner()" title="Funga (Admin Tu)"></button>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-center">
+                <div class="equalizer">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- MAIN RADIO & INTERACTION CARD -->
+            <div class="glass-card p-4 mx-auto mt-4 text-dark" style="max-width: 650px;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-danger animate__animated animate__pulse animate__infinite">ON AIR</span>
+                    <span class="badge bg-success fs-6"><i class="fa-solid fa-users me-1"></i> <span id="listenerCount">120</span> Listeners</span>
+                </div>
+                
+                <div class="text-center mb-3">
+                    <h5 class="text-success fw-bold mb-0" id="nowPlayingText">Listening to Shiloh Online Radio</h5>
+                </div>
+                
+                <audio id="radioPlayer" crossorigin="anonymous" src="https://pastoraloyce.duckdns.org/listen/shiloh_online_radio/radio.mp3" preload="none"></audio>
+                
+                <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 my-3">
+                    <button class="btn btn-primary-custom" onclick="playStream()"><i class="fa-solid fa-play me-1"></i> Play</button>
+                    <button class="btn btn-outline-custom text-dark border-success" onclick="pauseStream()"><i class="fa-solid fa-pause me-1"></i> Pause</button>
+                    <button class="btn btn-danger rounded-pill" onclick="stopStream()"><i class="fa-solid fa-stop me-1"></i> Stop</button>
+                    <button class="btn btn-warning rounded-pill text-dark fw-bold" onclick="startRadioRecording()" id="mainRecordBtn" title="Bonyeza kurekodi mahubiri au redio"><i class="fa-solid fa-circle-dot me-1 text-danger"></i> Record</button>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-center gap-2 mt-3">
+                    <i class="fa-solid fa-volume-high text-success"></i>
+                    <input type="range" class="form-range w-50" id="volumeControl" min="0" max="1" step="0.1" value="1" onchange="setVolume(this.value)">
+                    <button class="btn btn-sm btn-success" onclick="toggleMute()"><i class="fa-solid fa-volume-xmark" id="muteIcon"></i></button>
+                </div>
+
+                <div class="mt-4 pt-3 border-top text-center">
+                    <h6 class="fw-bold mb-3 text-success"><i class="fa-solid fa-thumbs-up me-1"></i> Shiriki na Tufuate</h6>
+                    
+                    <!-- IDADI YA FOLLOWERS, LIKES, NA SHARES -->
+                    <div class="d-flex justify-content-center align-items-center gap-3 mb-3">
+                        <div>
+                            <h4 class="fw-bold mb-0 text-danger" id="followerCountDisplay">0</h4>
+                            <small class="fw-bold text-muted">Followers</small>
+                        </div>
+                        <div class="vr"></div>
+                        <div>
+                            <h4 class="fw-bold mb-0 text-success" id="likeCountDisplay">0</h4>
+                            <small class="fw-bold text-muted">Likes</small>
+                        </div>
+                        <div class="vr"></div>
+                        <div>
+                            <h4 class="fw-bold mb-0 text-warning" id="shareCountDisplay">0</h4>
+                            <small class="fw-bold text-muted">Shares</small>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 justify-content-center">
+                        <button class="btn btn-sm btn-warning rounded-pill text-dark fw-bold" onclick="toggleNotifications()">
+                            <i class="fa-solid fa-bell me-1" id="notifyIcon"></i> <span id="notifyText">Pata Taarifa</span>
+                        </button>
+                        <button class="btn btn-sm btn-danger rounded-pill" id="followBtn" onclick="handleFollow()">
+                            <i class="fa-solid fa-user-plus me-1"></i> <span id="followText">Follow</span>
+                        </button>
+                        <button class="btn btn-sm btn-success rounded-pill" id="likeBtn" onclick="handleLike()">
+                            <i class="fa-solid fa-heart me-1"></i> <span id="likeText">Like</span>
+                        </button>
+                        <button class="btn btn-sm btn-warning rounded-pill text-dark fw-bold" onclick="handleShare()">
+                            <i class="fa-solid fa-share-nodes me-1"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. MAONI YA WASIKILIZAJI LIVE -->
+    <section id="maoni" class="py-5 bg-light-subtle">
+        <div class="container" data-aos="fade-up">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-success"><i class="fa-solid fa-comments me-2"></i>Maoni ya Wasikilizaji Live</h2>
+                <p class="text-muted">Andika maoni au ombi lako hapa chini na Pastor Sowane atakuombea.</p>
+                <div class="mx-auto bg-warning rounded" style="width: 60px; height: 4px;"></div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-card p-4">
+                        <form onsubmit="submitLiveComment(event)" class="mb-4">
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <input type="text" id="commenterName" class="form-control" placeholder="Jina Lako" required>
+                                </div>
+                                <div class="col-md-8">
+                                    <input type="text" id="commenterMessage" class="form-control" placeholder="Andika maoni au ujumbe wako hapa..." required>
+                                </div>
+                                <div class="col-12 mt-3">
+                                    <button type="submit" id="btnTumaMaoni" class="btn btn-primary-custom w-100"><i class="fa-solid fa-paper-plane me-1"></i> Tuma Maoni</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <h6 class="fw-bold text-success border-bottom pb-2">Maoni ya Hivi Punde:</h6>
+                        <div class="comments-box d-flex flex-column gap-2" id="commentsContainer">
+                            <p class="text-muted small text-center mt-3">Inapakia maoni yako...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. KINASA SAUTI CHA MP3 -->
+    <section id="recorder" class="py-5">
+        <div class="container" data-aos="fade-up">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-success"><i class="fa-solid fa-microphone-lines me-2"></i>Kinasa Sauti cha Mp3</h2>
+                <div class="mx-auto bg-warning rounded mb-4" style="width: 60px; height: 4px;"></div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <div class="glass-card p-4">
+                        <ul class="nav nav-pills justify-content-center my-3" id="recorderTabs">
+                            <li class="nav-item">
+                                <button class="nav-link active rounded-pill btn-sm px-4 bg-success" onclick="switchRecTab('radio')"><i class="fa-solid fa-radio me-1"></i> Rekodi Redio Live</button>
+                            </li>
+                            <li class="nav-item admin-only ms-2">
+                                <button class="nav-link rounded-pill btn-sm bg-warning text-dark fw-bold px-4" onclick="switchRecTab('sermon')"><i class="fa-solid fa-microphone me-1"></i> Rekodi Mahubiri (Admin)</button>
+                            </li>
+                        </ul>
+
+                        <div id="radioRecorderTab">
+                            <p class="text-muted small mb-3">Rekodi vipindi na sauti inayorushwa Live kwenye Redio hivi sasa na uipakue kwenye simu au kompyuta yako (MP3).</p>
+                            <div class="my-3 border border-success rounded p-4 bg-light">
+                                <span class="badge bg-secondary p-2 fs-6 mb-3" id="radioRecStatus">Tayari Kurekodi Redio</span>
+                                <div class="d-flex justify-content-center gap-3">
+                                    <button class="btn btn-danger btn-lg rounded-circle p-3 shadow" id="startRadioRecBtn" onclick="startRadioRecording()" title="Anza Kurekodi Redio">
+                                        <i class="fa-solid fa-circle-dot fs-3"></i>
+                                    </button>
+                                    <button class="btn btn-dark btn-lg rounded-circle p-3 shadow" id="stopRadioRecBtn" onclick="stopRadioRecording()" disabled title="Simamisha Kurekodi">
+                                        <i class="fa-solid fa-stop fs-3"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="radioPlaybackContainer" class="mt-3 p-3 border rounded" style="display:none;">
+                                <h6>Msikilizo wa Kipindi Kilichorekodiwa:</h6>
+                                <audio id="radioPlayback" controls class="w-100 my-2"></audio>
+                                <a id="downloadRadioBtn" class="btn btn-success rounded-pill mt-2 w-100" download="Shiloh_Radio_Stream.mp3">
+                                    <i class="fa-solid fa-download me-1"></i> Pakua Sauti (MP3)
+                                </a>
+                            </div>
+                        </div>
+
+                        <div id="sermonRecorderTab" class="admin-only" style="display:none;">
+                            <div class="alert alert-warning py-2 small fw-bold">Sehemu ya Admin: Rekodi Mahubiri kwa Maikrofoni.</div>
+                            
+                            <div id="sermonRecordingIndicator" class="my-4" style="display: none;">
+                                <div class="d-flex align-items-center justify-content-center gap-2 text-danger">
+                                    <span class="spinner-grow spinner-grow-sm" role="status"></span>
+                                    <h3 class="fw-bold mb-0" id="sermonTimerDisplay">00:00</h3>
+                                </div>
+                            </div>
+
+                            <div class="my-3 border rounded p-4 bg-light">
+                                <span class="badge bg-secondary p-2 fs-6 mb-3" id="sermonRecStatus">Tayari Kurekodi Hubiri</span>
+                                <div class="d-flex justify-content-center gap-3">
+                                    <button class="btn btn-warning btn-lg rounded-circle p-3 text-dark shadow" id="startSermonRecBtn" onclick="startSermonRecording()" title="Anza Kurekodi">
+                                        <i class="fa-solid fa-microphone fs-3"></i>
+                                    </button>
+                                    <button class="btn btn-dark btn-lg rounded-circle p-3 shadow" id="stopSermonRecBtn" onclick="stopSermonRecording()" disabled title="Simamisha">
+                                        <i class="fa-solid fa-stop fs-3"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="sermonActionsContainer" class="mt-4 p-3 bg-white rounded shadow-sm border" style="display:none;">
+                                <h6 class="fw-bold mb-2 text-success">Sikiliza Rekodi Yako:</h6>
+                                <audio id="sermonPlayback" controls class="w-100 mb-3"></audio>
+                                
+                                <div class="d-flex flex-wrap justify-content-center gap-3">
+                                    <button class="btn btn-danger rounded-pill fw-bold px-4" onclick="deleteSermon()">Futa</button>
+                                    <a id="downloadSermonBtn" class="btn btn-success rounded-pill fw-bold px-4" download="Shiloh_Sermon.mp3">Pakua</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. RATIBA YA VIPINDI -->
+    <section id="programs" class="py-5 bg-light-subtle">
+        <div class="container" data-aos="fade-up">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-success"><i class="fa-solid fa-calendar-days me-2"></i>Ratiba ya Vipindi</h2>
+                <p class="text-muted">Ungana nasi kwenye vipindi vyetu vya baraka vinavyokujia kila siku.</p>
+                <div class="mx-auto bg-warning rounded" style="width: 60px; height: 4px;"></div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm border-top border-success border-4" style="border-radius: 12px; overflow: hidden;">
+                        <div class="card-header bg-success text-white py-3 border-0">
+                            <h5 class="mb-0 fw-bold"><i class="fa-solid fa-sun text-warning me-2"></i>Asubuhi</h5>
+                        </div>
+                        <div class="card-body bg-white text-dark">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                                    <span>Neno la Asubuhi</span>
+                                    <span class="badge bg-light text-dark border">06:00 - 09:00</span>
+                                </li>
+                                <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                                    <span>Sifa na Kuabudu</span>
+                                    <span class="badge bg-light text-dark border">09:00 - 12:00</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm border-top border-warning border-4" style="border-radius: 12px; overflow: hidden;">
+                        <div class="card-header bg-warning text-dark py-3 border-0">
+                            <h5 class="mb-0 fw-bold"><i class="fa-solid fa-cloud-sun text-danger me-2"></i>Mchana</h5>
+                        </div>
+                        <div class="card-body bg-white text-dark">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                                    <span>Maombi ya Kufunguliwa</span>
+                                    <span class="badge bg-light text-dark border">12:00 - 15:00</span>
+                                </li>
+                                <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                                    <span>Maswali na Majibu na Pastor Sowane</span>
+                                    <span class="badge bg-light text-dark border">15:00 - 18:00</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm border-top bg-dark border-4" style="border-radius: 12px; overflow: hidden;">
+                        <div class="card-header bg-dark text-white py-3 border-0">
+                            <h5 class="mb-0 fw-bold"><i class="fa-solid fa-moon text-warning me-2"></i>Jioni & Usiku</h5>
+                        </div>
+                        <div class="card-body bg-white text-dark">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                                    <span>Injili ya Nguvu</span>
+                                    <span class="badge bg-light text-dark border">18:00 - 21:00</span>
+                                </li>
+                                <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                                    <span>Muziki wa Kiroho (Non-Stop)</span>
+                                    <span class="badge bg-light text-dark border">21:00 - 06:00</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SUPPORT GOD'S WORK -->
+    <section id="donate" class="py-5 text-white" style="background: linear-gradient(135deg, rgba(25, 135, 84, 0.95), rgba(15, 46, 26, 0.95)), url('https://images.unsplash.com/photo-1544427920-c49ccdaf8c48?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; background-blend-mode: multiply;">
+        <div class="container" data-aos="zoom-in">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-warning"><i class="fa-solid fa-hand-holding-dollar me-2"></i>Support God's Work</h2>
+                <p class="lead">Kuwa sehemu ya kufikisha Injili kwa watu wengi zaidi kupitia matoleo na sadaka yako.</p>
+                <div class="mx-auto bg-warning rounded" style="width: 60px; height: 4px;"></div>
+            </div>
+
+            <div class="row justify-content-center text-dark">
+                <div class="col-md-5 mb-3">
+                    <div class="card h-100 text-center p-4 border-0 shadow-lg border-bottom border-warning border-4" style="border-radius: 15px;">
+                        <i class="fa-solid fa-mobile-screen-button fa-3x text-success mb-3"></i>
+                        <h5 class="fw-bold">Namba ya Simu / M-Pesa</h5>
+                        <hr>
+                        <p class="text-muted mb-2">Vodacom / Tigo / Airtel: <strong class="fs-5 text-success">0692154647</strong></p>
+                        <p class="text-muted small mt-2">Jina litakalosoma: <strong>PASTOR SOWANE</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. KUHUSU SISI -->
+    <section id="about" class="py-5">
+        <div class="container" data-aos="fade-up">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-success">Kuhusu Sisi</h2>
+                <div class="mx-auto bg-warning rounded" style="width: 60px; height: 4px;"></div>
+            </div>
+            <div class="row g-4 text-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4 h-100 border border-success">
+                        <div class="mb-3">
+                            <i class="fa-solid fa-church fa-3x text-success"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Sisi Ni Nani?</h4>
+                        <p class="text-muted">Shiloh Online Radio chini ya uongozi wa Pastor Sowane ni kituo cha redio cha kiroho kinachokuletea neno la uzima na uponyaji kila siku.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4 h-100 border border-warning">
+                        <div class="mb-3">
+                            <i class="fa-solid fa-eye fa-3x text-warning"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Vision Yetu</h4>
+                        <p class="text-muted">Kuwafikia watu wa mataifa yote na Neno la Mungu, kuwajenga kiroho na kuleta mabadiliko chanya kwenye jamii.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="glass-card p-4 h-100 border border-danger">
+                        <div class="mb-3">
+                            <i class="fa-solid fa-fire fa-3x text-danger"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Moto Yetu</h4>
+                        <p class="fst-italic text-muted">"Preaching the Word of God with power and grace."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAWASILIANO -->
+    <section id="contact" class="py-5 bg-light-subtle">
+        <div class="container" data-aos="fade-up">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-success"><i class="fa-solid fa-address-book me-2"></i>Mawasiliano</h2>
+                <div class="mx-auto bg-warning rounded" style="width: 60px; height: 4px;"></div>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6">
+                    <div class="glass-card p-4 h-100 border-top border-4 border-success">
+                        <h4 class="fw-bold mb-4">Wasiliana na Pastor Sowane</h4>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Simu / WhatsApp</h6>
+                                <p class="text-muted mb-0 small">0692154647</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Barua Pepe</h6>
+                                <p class="text-muted mb-0 small">info@shilohonlineradio.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SMS PORTAL & REGISTRATION -->
+    <section id="sms-portal" class="py-5 admin-only">
+        <div class="container">
+            <div class="text-center mb-4" data-aos="fade-up">
+                <h2 class="fw-bold text-success"><i class="fa-solid fa-id-card me-2"></i>Portal ya Usajili na SMS (Admin Only)</h2>
+                <p class="text-muted">Dhibiti na usajili taarifa za wasikilizaji hapa.</p>
+                <div class="mx-auto bg-warning rounded" style="width: 60px; height: 4px;"></div>
+            </div>
+
+            <div class="glass-card p-4 mb-5 border border-success" data-aos="fade-up">
+                <form id="registrationForm" onsubmit="handleRegistration(event)">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Jina Kamili *</label>
+                            <input type="text" id="regFullName" class="form-control" placeholder="Ingiza jina kamili" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Namba ya Simu *</label>
+                            <input type="tel" id="regPhone" class="form-control" placeholder="06XXXXXXXX" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold small">Jinsia *</label>
+                            <select id="regGender" class="form-select" required>
+                                <option value="">-- Chagua Jinsia --</option>
+                                <option value="Mwanaume">Mwanaume</option>
+                                <option value="Mwanamke">Mwanamke</option>
+                            </select>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold small">Eneo Unalotoka *</label>
+                            <input type="text" id="regLocation" class="form-control" placeholder="Mfano: Dar es Salaam" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold small">Ombi au Ujumbe Wako *</label>
+                            <textarea id="regMessage" class="form-control" rows="3" placeholder="Eleza ombi la maombi..." required></textarea>
+                        </div>
+                        <div class="col-12 text-end">
+                            <button type="submit" class="btn btn-primary-custom" id="regSubmitBtn">
+                                <i class="fa-solid fa-paper-plane me-1"></i> Hifadhi & Tuma Usajili
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="glass-card p-3" data-aos="fade-up">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" id="registeredUsersTable">
+                        <thead class="table-success">
+                            <tr>
+                                <th>Jina Kamili</th>
+                                <th>Simu</th>
+                                <th>Jinsia</th>
+                                <th>Eneo</th>
+                                <th>Ujumbe</th>
+                                <th>Muda</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registeredTableBody">
+                            <tr><td colspan="6" class="text-center text-muted">Inapakia taarifa...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANDIKO LA SIKU -->
+    <section class="py-5" style="background: rgba(25, 135, 84, 0.05);">
+        <div class="container text-center" data-aos="zoom-in">
+            <div class="glass-card p-4 mx-auto" style="max-width: 700px; border-top: 4px solid var(--accent-yellow);">
+                <h4 class="text-success fw-bold mb-3"><i class="fa-solid fa-book-bible me-2"></i>Andiko la Siku</h4>
+                <p class="fst-italic mb-3 fs-5" id="dailyVerse">"Bwana ndiye mchungaji wangu, sitapungukiwa na kitu."</p>
+                <h6 class="fw-bold text-dark rounded p-2 d-inline-block bg-warning" id="verseRef">- Zaburi 23:1</h6>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER KUU -->
+    <footer class="bg-dark text-white pt-5 pb-3 border-top border-warning">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="fw-bold text-warning mb-3"><i class="fa-solid fa-radio me-2"></i>SHILOH ONLINE RADIO</h5>
+                    <p class="text-white-50 small">
+                        Preaching the Word of God with power and grace. Sisi ni kituo cha kiroho kinachokuletea injili iliyo hai saa 24.
+                    </p>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="fw-bold mb-3">Viungo Haraka</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home" class="text-white-50 text-decoration-none"><i class="fa-solid fa-angle-right me-2 text-warning"></i>Nyumbani</a></li>
+                        <li class="mb-2"><a href="#about" class="text-white-50 text-decoration-none"><i class="fa-solid fa-angle-right me-2 text-warning"></i>Kuhusu Sisi</a></li>
+                        <li class="mb-2"><a href="#programs" class="text-white-50 text-decoration-none"><i class="fa-solid fa-angle-right me-2 text-warning"></i>Ratiba ya Vipindi</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <h5 class="fw-bold mb-3">Wasiliana na Pastor Sowane</h5>
+                    <p class="text-white-50 small mb-2"><i class="fa-solid fa-phone me-2 text-warning"></i>0692154647</p>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-3 text-center">
+                <p class="mb-0 small text-white-50">&copy; <span id="currentYear">2026</span> SHILOH ONLINE RADIO. Haki Zote Zimehifadhiwa.Designed by Pastor Aloyce</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ADMIN PORTAL MODAL -->
+    <div class="modal fade" id="adminModal" tabindex="-1" aria-labelledby="adminModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title fw-bold" id="adminModalLabel"><i class="fa-solid fa-user-shield me-2"></i>Admin Portal</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body text-dark">
+            <div id="adminLoginFormContainer">
+                <p class="text-muted text-center small mb-3">Ingia kama Admin (Pastor Sowane) kudhibiti Portal.</p>
+                <form onsubmit="handleAdminLogin(event)">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Jina la Mtumiaji (Username)</label>
+                        <input type="text" id="adminUsername" class="form-control" placeholder="Ingiza username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Nenosiri (Password)</label>
+                        <input type="password" id="adminPassword" class="form-control" placeholder="Ingiza password" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="fa-solid fa-right-to-bracket me-1"></i> Ingia Kwenye Admin Portal
+                    </button>
+                </form>
+            </div>
+
+            <div id="adminDashboardControls" style="display: none;">
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                    <h6 class="fw-bold text-success mb-0">Karibu, Pastor Sowane!</h6>
+                    <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="handleAdminLogout()">Ondoka</button>
+                </div>
+                <form onsubmit="updateAdminBanner(event)">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Kichwa cha Tangazo</label>
+                        <input type="text" id="adminBannerHeadingInput" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Ujumbe wa Tangazo</label>
+                        <textarea id="adminBannerTextInput" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-sm w-100">Rusisha Banner</button>
+                </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- FIREBASE V9 MODULE SCRIPT -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, updateDoc, increment, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC4Mxmc0Is_wITOGqFU-ggjfmr6fRWMPBY",
+            authDomain: "mifumo-ya-radio.firebaseapp.com",
+            projectId: "mifumo-ya-radio",
+            storageBucket: "mifumo-ya-radio.firebasestorage.app",
+            messagingSenderId: "182126499582",
+            appId: "1:182126499582:web:cd9527117abc199e78b7af",
+            measurementId: "G-BDWVTXE986"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        let currentUserUid = null;
+
+        signInAnonymously(auth)
+            .then((result) => {
+                currentUserUid = result.user.uid;
+                checkUserActionsStatus();
+            })
+            .catch((error) => {
+                console.error("Hitilafu ya Auth:", error);
+            });
+
+        function getOrCreateLocalUid() {
+            let localUid = localStorage.getItem('shiloh_local_uid');
+            if (!localUid) {
+                localUid = 'user_' + Math.random().toString(36).substring(2, 15);
+                localStorage.setItem('shiloh_local_uid', localUid);
+            }
+            return currentUserUid || localUid;
+        }
+
+        // MAONI YA LIVE
+        window.submitLiveComment = async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnTumaMaoni');
+            const name = document.getElementById('commenterName').value;
+            const message = document.getElementById('commenterMessage').value;
+
+            try {
+                btn.innerHTML = `<span class="spinner-border spinner-border-sm"></span> Inatuma...`;
+                btn.disabled = true;
+                const uid = getOrCreateLocalUid();
+                await addDoc(collection(db, "shiloh_maoni"), {
+                    jina: name, ujumbe: message, uid: uid, muda: serverTimestamp()
+                });
+                e.target.reset();
+            } catch (error) {
+                alert("Kuna shida kutuma maoni. Jaribu tena.");
+            } finally {
+                btn.innerHTML = `<i class="fa-solid fa-paper-plane me-1"></i> Tuma Maoni`;
+                btn.disabled = false;
+            }
+        };
+
+        const qMaoni = query(collection(db, "shiloh_maoni"), orderBy("muda", "desc"));
+        onSnapshot(qMaoni, (snapshot) => {
+            const container = document.getElementById('commentsContainer');
+            container.innerHTML = ''; 
+            if (snapshot.empty) {
+                container.innerHTML = `<p class="text-muted small text-center mt-3">Bado hakuna maoni, kuwa wa kwanza kutuma!</p>`;
+                return;
+            }
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                container.innerHTML += `
+                    <div class='p-2 border rounded bg-white animate__animated animate__fadeInDown'>
+                        <strong class="text-success small">${data.jina}</strong>
+                        <p class="mb-0 text-muted small">${data.ujumbe}</p>
+                    </div>`;
+            });
+        });
+
+        // TAKWIMU (LIKES, FOLLOWERS, SHARES)
+        const statsRef = doc(db, "shiloh_takwimu", "redio");
+        async function initStats() {
+            try {
+                const snap = await getDoc(statsRef);
+                if (!snap.exists()) {
+                    await setDoc(statsRef, { followers: 1248, likes: 452, shares: 120 });
+                }
+            } catch (err) {}
+        }
+        initStats();
+
+        onSnapshot(statsRef, (docSnap) => {
+            if(docSnap.exists()) {
+                const data = docSnap.data();
+                document.getElementById('followerCountDisplay').innerText = (data.followers || 1248).toLocaleString();
+                document.getElementById('likeCountDisplay').innerText = (data.likes || 452).toLocaleString();
+                document.getElementById('shareCountDisplay').innerText = (data.shares || 120).toLocaleString();
+            }
+        });
+
+        let hasFollowed = localStorage.getItem('shiloh_hasFollowed') === 'true';
+        let hasLiked = localStorage.getItem('shiloh_hasLiked') === 'true';
+        let hasShared = localStorage.getItem('shiloh_hasShared') === 'true';
+
+        window.checkUserActionsStatus = async function() {
+            const uid = getOrCreateLocalUid();
+            if (hasFollowed) {
+                document.getElementById('followText').innerText = "Followed";
+                document.getElementById('followBtn').classList.replace('btn-danger', 'btn-secondary');
+            }
+            if (hasLiked) {
+                const lBtn = document.getElementById('likeBtn');
+                lBtn.classList.replace('btn-success', 'btn-secondary');
+                lBtn.innerHTML = `<i class="fa-solid fa-heart text-danger me-1"></i> <span id="likeText">Liked</span>`;
+            }
+        };
+
+        window.showCustomToast = function(message, type = 'success') {
+            let toastContainer = document.getElementById('toast-container');
+            if (!toastContainer) {
+                toastContainer = document.createElement('div');
+                toastContainer.id = 'toast-container';
+                toastContainer.style.cssText = 'position: fixed; top: 20px; right: 20px; z-index: 9999;';
+                document.body.appendChild(toastContainer);
+            }
+            const toastId = 'toast-' + Date.now();
+            toastContainer.insertAdjacentHTML('beforeend,', '');
+        };
+
+        window.handleFollow = async function() {
+            const btn = document.getElementById('followBtn');
+            if (hasFollowed) return;
+            try {
+                const uid = getOrCreateLocalUid();
+                await setDoc(doc(db, "shiloh_followers", uid), { uid, muda: serverTimestamp() }, { merge: true });
+                await updateDoc(statsRef, { followers: increment(1) });
+                hasFollowed = true;
+                localStorage.setItem('shiloh_hasFollowed', 'true');
+                document.getElementById('followText').innerText = "Followed";
+                btn.classList.replace('btn-danger', 'btn-secondary');
+                alert("Asante kwa ku-follow Shiloh Online Radio!");
+            } catch(e) {
+                hasFollowed = true;
+                localStorage.setItem('shiloh_hasFollowed', 'true');
+                document.getElementById('followText').innerText = "Followed";
+            }
+        };
+
+        window.handleLike = async function() {
+            const btn = document.getElementById('likeBtn');
+            if (hasLiked) return;
+            try {
+                const uid = getOrCreateLocalUid();
+                await setDoc(doc(db, "shiloh_likes", uid), { uid, muda: serverTimestamp() }, { merge: true });
+                await updateDoc(statsRef, { likes: increment(1) });
+                hasLiked = true;
+                localStorage.setItem('shiloh_hasLiked', 'true');
+                btn.classList.replace('btn-success', 'btn-secondary');
+                btn.innerHTML = `<i class="fa-solid fa-heart text-danger me-1"></i> <span id="likeText">Liked</span>`;
+                alert("Asante kwa ku-like!");
+            } catch(e) {
+                hasLiked = true;
+                localStorage.setItem('shiloh_hasLiked', 'true');
+            }
+        };
+
+        window.handleShare = async function() {
+            navigator.clipboard.writeText(window.location.href);
+            try {
+                if (!hasShared) {
+                    await updateDoc(statsRef, { shares: increment(1) });
+                    hasShared = true;
+                    localStorage.setItem('shiloh_hasShared', 'true');
+                }
+                alert("Kiungo kimenakiliwa!");
+            } catch(e) {}
+        };
+
+        window.handleRegistration = async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('regSubmitBtn');
+            try {
+                btn.disabled = true;
+                await addDoc(collection(db, "shiloh_usajili"), {
+                    jina: document.getElementById('regFullName').value,
+                    simu: document.getElementById('regPhone').value,
+                    jinsia: document.getElementById('regGender').value,
+                    eneo: document.getElementById('regLocation').value,
+                    ujumbe: document.getElementById('regMessage').value,
+                    muda: serverTimestamp()
+                });
+                alert("Usajili umehifadhiwa kikamilifu!");
+                e.target.reset();
+            } catch (error) {
+                alert("Hitilafu imetokea.");
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        onSnapshot(query(collection(db, "shiloh_usajili"), orderBy("muda", "desc")), (snapshot) => {
+            const tableBody = document.getElementById('registeredTableBody');
+            tableBody.innerHTML = '';
+            if(snapshot.empty) {
+                tableBody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">Hakuna wasikilizaji waliosajiliwa.</td></tr>`;
+                return;
+            }
+            snapshot.forEach((doc) => {
+                const d = doc.data();
+                tableBody.innerHTML += `
+                    <tr>
+                        <td class="fw-bold">${d.jina}</td>
+                        <td>${d.simu}</td>
+                        <td>${d.jinsia}</td>
+                        <td>${d.eneo}</td>
+                        <td>${d.ujumbe}</td>
+                        <td>Sasa hivi</td>
+                    </tr>`;
+            });
+        });
+    </script>
+
+    <!-- JS YA KAWAIDA -->
+    <script>
+        document.getElementById('currentYear').innerText = new Date().getFullYear();
+        AOS.init({ duration: 800, once: true });
+
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => preloader.style.display = 'none', 500);
+        });
+
+        function toggleTheme() {
+            const htmlTag = document.documentElement;
+            const themeIcon = document.querySelector('#themeToggle i');
+            if (htmlTag.classList.contains('light')) {
+                htmlTag.classList.replace('light', 'dark');
+                themeIcon.className = 'fa-solid fa-sun';
+            } else {
+                htmlTag.classList.replace('dark', 'light');
+                themeIcon.className = 'fa-solid fa-moon';
+            }
+        }
+
+        const player = document.getElementById('radioPlayer');
+        const nowPlayingText = document.getElementById('nowPlayingText');
+
+        function playStream() { player.play(); nowPlayingText.innerHTML = "● LIVE NOW: Shiloh Online Radio"; }
+        function pauseStream() { player.pause(); nowPlayingText.innerHTML = "Imesitishwa (Paused)"; }
+        function stopStream() { player.pause(); player.currentTime = 0; nowPlayingText.innerHTML = "Imesimamishwa"; }
+        function setVolume(val) { player.volume = val; }
+        function toggleMute() { player.muted = !player.muted; }
+
+        let mediaRecorder;
+        let recordedChunks = [];
+        window.startRadioRecording = function() {
+            if (player.paused) { playStream(); }
+            try {
+                let stream = player.captureStream ? player.captureStream() : player.mozCaptureStream();
+                recordedChunks = [];
+                mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+                mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: 'audio/mp3' });
+                    const audioUrl = URL.createObjectURL(blob);
+                    document.getElementById('radioPlayback').src = audioUrl;
+                    document.getElementById('radioPlaybackContainer').style.display = 'block';
+                    document.getElementById('downloadRadioBtn').href = audioUrl;
+                };
+                mediaRecorder.start();
+                document.getElementById('radioRecStatus').innerText = "Inarekodi...";
+                alert("Kurekodi kumeanza!");
+            } catch (err) {
+                alert("Kivinjari hakiwezi kurekodi moja kwa moja.");
+            }
+        };
+        window.stopRadioRecording = function() {
+            if (mediaRecorder) mediaRecorder.stop();
+            document.getElementById('radioRecStatus').innerText = "Imekamilika!";
+        };
+
+        window.toggleNotifications = function() { alert("Umeset kupata taarifa kikamilifu!"); };
+        window.switchRecTab = function(tabName) {
+            document.getElementById('radioRecorderTab').style.display = tabName === 'radio' ? 'block' : 'none';
+            document.getElementById('sermonRecorderTab').style.display = tabName === 'sermon' ? 'block' : 'none';
+        };
+
+        window.handleAdminLogin = function(e) {
+            e.preventDefault();
+            document.body.classList.add('admin-mode');
+            document.getElementById('adminLoginFormContainer').style.display = 'none';
+            document.getElementById('adminDashboardControls').style.display = 'block';
+            alert("Karibu Pastor Sowane!");
+        };
+        window.handleAdminLogout = function() {
+            document.body.classList.remove('admin-mode');
+            document.getElementById('adminLoginFormContainer').style.display = 'block';
+            document.getElementById('adminDashboardControls').style.display = 'none';
+        };
+        window.updateAdminBanner = function(e) {
+            e.preventDefault();
+            document.getElementById('adminBannerHeading').innerText = document.getElementById('adminBannerHeadingInput').value;
+            document.getElementById('adminBannerText').innerText = document.getElementById('adminBannerTextInput').value;
+            document.getElementById('adminBannerContainer').style.display = 'block';
+            alert("Banner imerushwa!");
+        };
+        window.closeAdminBanner = function() { document.getElementById('adminBannerContainer').style.display = 'none'; };
+    </script>
+</body>
+</html>
